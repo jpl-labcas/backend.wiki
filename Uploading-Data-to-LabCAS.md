@@ -44,7 +44,7 @@ You're now ready to connect with `sftp`. Open a terminal and change the current 
 
 Replace `PRIVATEKEYFILE.key` with the full path to your private key file and replace `USERNAME` with your assigned SFTP username. For example, if your SFTP username was assigned by the JPL Informatics Center as `lisa-foxchase` and your private key file is in `/Users/lisa/Documents/foxchase.key`, the command you would enter is:
  
-   sftp -C -i /Users/lisa/Documents/foxchase.key lisa-foxchase@labcas.ftpaccess.cc
+    sftp -C -i /Users/lisa/Documents/foxchase.key lisa-foxchase@labcas.ftpaccess.cc
 
 👉 _Note:_ The first time you run this command, you may see this message—or something similar to it:
 
