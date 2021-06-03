@@ -1,33 +1,34 @@
-This document will tell you how to upload data into LabCAS with information on how to use SFTP, getting your LabCAS username and SFTP private key, and installing and running the SFTP software. Before uploading data, please make sure to organize your files in a directory structure corresponding to a collection consisting of one or more datasets, as previously determined with the JPL Informatics Center.
+This document provides instructions on how to upload data into LabCAS with information on:
+* how to use SFTP
+* getting your LabCAS username and SFTP private key
+* installing and running the SFTP software
+
+Before uploading data, please make sure to organize your files in a directory structure corresponding to a collection consisting of one or more datasets, as previously determined with the JPL Informatics Center (ic-data@jpl.nasa.gov).
 
 
-## SFTP: The SSH File Transfer Protocol
+## SFTP: The SSH File Transfer Protocol (one-time setup)
 
-To upload data into LabCAS, you'll use the SSH (Secure Shell) File Transfer Protocol (SFTP), which requires an _SFTP username_ and a _private key file_. To get your SFTP username and private key file, contact the JPL Informatics Center by email at ic-data@jpl.nasa.gov; send your name and the name of the consortium as well as the project for which you will be uploading data—such as "EDRN Prostate MRI".
+To upload data into LabCAS, you'll use the SSH (Secure Shell) File Transfer Protocol (SFTP), which requires an _SFTP username_ and a _private key file_. To get your SFTP username and private key file, contact the JPL Informatics Center by email at ic-data@jpl.nasa.gov; send your name, your institution name as well as the project for which you will be uploading data—such as "EDRN Prostate MRI".
 
-Once the JPL team receives your request, you'll be sent your SFTP username and a file containing the private key using the [JPL Large File Transfer](https://lft.jpl.nasa.gov/) (LFT) service. Don't worry—the private key isn't a large file, but using the LFT service helps keep your private key file _private_.
+Once the JPL team receives your request, you'll be sent your SFTP username and a file containing the private key using the [JPL Large File Transfer](LFT) service. The private key isn't a large file, but using the LFT service helps keep your private key file _private_.
 
 🚨 **You should keep your private key file safe!** It's essentially a password, and disclosing it could put your data at risk.
 
-👉 _Note:_ Your SFTP username may not be the same as your EDRN, MCL, NCI, or institutional username—or even the username you use to log into your computer. Yes, it's a lot of usernames! It's important to know which is which.
+👉 _Note:_ Your SFTP username may not be the same as your EDRN, MCL, NCI, or institutional username—or even the username you use to log into your computer.
 
 
-## Unix Users
+## Unix Users (including Apple macOS)
 
-If you use Apple macOS, some kind of Linux (such as Ubuntu, Mint, MX Linux, Debian, etc.), or another flavor of Unix (such as Solaris, FreeBSD, etc.), then follow the instructions below. Windows users, please see the [next section](#windows-users)
+If you use Apple macOS, some kind of Linux, or another flavor of Unix, then follow the instructions below. Windows users, please see the [next section](#windows-users)
 
 
-### Installing your Software and Private Key
+### Installing your Software and Private Key (one-time setup - on the machine you will be using to upload files)
 
 Most modern Unix systems already include the `sftp` program. To see if it's on yours, open a terminal window and type `sftp` and press <kbd>Return</kbd> or <kbd>Enter</kbd>. If you get a "usage" message, you've got `sftp`. If not, ask your system administrator to have `sftp` installed.
 
-Next, retrieve the private key file sent to you via LFT from the JPL Informatics Center and save it to a safe place, such as in your home directory or in your "Documents" folder. For example, if you're on macOS and your computer's login name is `lisa` and your private key file is `foxchase.key` and you save the file in your `Documents` folder, then the full path to your private key file is:
+Next, retrieve the private key file sent to you via LFT from the JPL Informatics Center and save it on the machine you will be using to upload files (note the location where you save this file). This can be your home directory or in your "Documents" folder. For example, if you're on macOS and your computer's login name is `lisa` and your private key file is `foxchase.key` and you save the file in your `Documents` folder, then the full path to your private key file is:
 
     /Users/lisa/Documents/foxchase.key
-
-Or suppose you're on Linux Mint, your computer's login name is `tgreene`, your private key file was named `cancer-institute.key`, and you save the file on your `Desktop`; then the full path to your private key is:
-
-    /home/tgreene/Desktop/cancer-institute.key
 
 You'll need the full path to your private key file (as well as your SFTP username) for the next section.
 
@@ -36,9 +37,9 @@ You'll need the full path to your private key file (as well as your SFTP usernam
     chmod 600 /home/tgreene/Desktop/cancer-institute.key
 
 
-### Running SFTP
+### Running SFTP (Uploading your data)
 
-You're now ready to connect with `sftp`. Open a terminal and change the current working directory to where you have your collection of data to upload. Then enter the following command:
+Connect with `sftp`. Open a terminal and change the current working directory to where you have your collection of data to upload. Then enter the following command:
 
     sftp -C -i PRIVATEKEYFILE.key USERNAME@labcas.ftpaccess.cc
 
@@ -54,11 +55,16 @@ Replace `PRIVATEKEYFILE.key` with the full path to your private key file and rep
 
 Please answer `yes` to this.
 
-Running this command will put you at the `sftp>` prompt. From this prompt you can do any of the following:
+Running this command will put you at the `sftp>` prompt. 
+From this prompt enter the following command:
+
+    put *
+This will place all local files in the current local directory into the current directory on the server: 
+
+Other useful commands (if needed):
 
 - Create a sub-directory on the server: `mkdir SUBDIR`
 - Change into that sub-directory on the server: `cd SUBDIR`
-- Place all local files in the current local directory into the current directory on the server: `put *`
 - Put all local files recursively (in sub-directories) in the current local directory into the current directory on the server: `put -r * .` (note the final dot or period at the end of this command).
 
 Once you've put all your files onto the LabCAS server, [email the LabCAS team](mailto:ic-data@jpl.nasa.gov) to let them know the new data is available and to coordinate the publishing phase.
@@ -69,9 +75,9 @@ Once you've put all your files onto the LabCAS server, [email the LabCAS team](m
 If you use the Windows operating system, follow these instructions. Unix (including Apple macOS) users, [see the preceding section above](#unix-users).
 
 
-### Installing your Software and Private Key
+### Installing your Software and Private Key (one-time setup)
 
-The Windows operating system doesn't come with an SFTP program so you'll have to install one either yourself or by requesting it from your system administrator. The program we recommend is [WinSCP](https://winscp.net/). As of this writing, the latest version of WinSCP is 5.17.10.
+The Windows operating system doesn't come with an SFTP program. The program we recommend is [WinSCP](https://winscp.net/). As of this writing, the latest version of WinSCP is 5.17.10.
 
 To get WinSCP:
 
@@ -83,7 +89,7 @@ You can also get WinSCP _for free_ by visiting [the WinSCP download page](https:
 
 In both cases, you may need administrator privileges to complete the installation. The default choices for various installation options are fine in all cases.
 
-Next, retrieve the private key file sent to you via LFT from the JPL Informatics Center and save it to a safe place, such as your "Documents" folder, or on your Desktop. Make a mental note of the location, as you'll need it for the next step.
+Next, retrieve the private key file sent to you via LFT from the JPL Informatics Center and save it on the machine you will be using to upload files (note the location where you save this file), such as your "Documents" folder, or on your Desktop. 
 
 
 ### Running WinSCP
