@@ -22,7 +22,7 @@ Once the JPL team receives your request, you'll be sent your SFTP username and a
 If you use Apple macOS, some kind of Linux, or another flavor of Unix, then follow the instructions below. Windows users, please see the [next section](#windows-users)
 
 
-### Installing your Software and Private Key (one-time setup - on the machine you will be using to upload files)
+### Installing your Software and Private Key (one-time setup—on the machine you will be using to upload files)
 
 Most modern Unix systems already include the `sftp` program. To see if it's on yours, open a terminal window and type `sftp` and press <kbd>Return</kbd> or <kbd>Enter</kbd>. If you get a "usage" message, you've got `sftp`. If not, ask your system administrator to have `sftp` installed.
 
@@ -59,7 +59,8 @@ Running this command will put you at the `sftp>` prompt.
 From this prompt enter the following command:
 
     put *
-This will place all local files in the current local directory into the current directory on the server: 
+
+This will place all local files in the current local directory into the current directory on the server.
 
 Other useful commands (if needed):
 
@@ -105,7 +106,7 @@ Next, click the advanced button so you can tell WinSCP where your private key fi
 
 1.  In the left panel, click "Authentication" under "SSH".
 2.  Click the <kbd>…</kbd> (ellipsis) button.
-3.  In the lower-right, click the file filter drop-down and select "All Files (*.*)".
+3.  In the lower-right, click the file filter drop-down and select "All Files `(*.*)`".
 4.  Navigate to your saved private key file and select it.
 5.  Click "Open".
 6.  When prompted "Do you want to convert this OpenSSH private key to PuTTY format?" click "OK".
