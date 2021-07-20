@@ -105,7 +105,7 @@ With your SFTP username, private key file, and WinSCP, you're ready to upload da
 
 Next, click the "Advanced" button so you can tell WinSCP where your private key file is:
 
-1.  In the left panel, click "Environment" and make sure "Preserve remote timestamp' is **not** selected; select any of the other two options if it is.
+1.  In the left panel, click "Environment" and make sure "Preserve remote timestamp" is **not** selected; select any of the other two options if it is.
 2.  In the left panel, click "Authentication" under "SSH".
 3.  Click the <kbd>…</kbd> (ellipsis) button.
 4.  In the lower-right, click the file filter drop-down and select "All Files `(*.*)`".
