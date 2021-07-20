@@ -1,7 +1,8 @@
 This document provides instructions on how to upload data into LabCAS with information on:
-* how to use SFTP
-* getting your LabCAS username and SFTP private key
-* installing and running the SFTP software
+
+- how to use SFTP
+- getting your LabCAS username and SFTP private key
+- installing and running the SFTP software
 
 Before uploading data, please make sure to organize your files in a directory structure corresponding to a collection consisting of one or more datasets, as previously determined with the JPL Informatics Center (ic-data@jpl.nasa.gov).
 
