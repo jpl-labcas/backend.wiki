@@ -103,19 +103,20 @@ With your SFTP username, private key file, and WinSCP, you're ready to upload da
 - User name: Enter your SFTP username assigned by the JPL Informatics Center
 - Password: leave this blank
 
-Next, click the advanced button so you can tell WinSCP where your private key file is:
+Next, click the "Advanced" button so you can tell WinSCP where your private key file is:
 
-1.  In the left panel, click "Authentication" under "SSH".
-2.  Click the <kbd>…</kbd> (ellipsis) button.
-3.  In the lower-right, click the file filter drop-down and select "All Files `(*.*)`".
-4.  Navigate to your saved private key file and select it.
-5.  Click "Open".
-6.  When prompted "Do you want to convert this OpenSSH private key to PuTTY format?" click "OK".
-7.  When prompted to "Save converted private key", click "Save". This saves the private key in a format compatible with WinSCP in the same folder as the private key you received from the JPL Informatics Center, but with a new extension of `.ppk` instead of `.key`.
-8.  Click "OK" on the confirmation dialog indicating the key was converted and saved.
-9.  Click "OK" to close the "Advanced Site Settings".
-10. Click "Save" to save all these settings for future use; click "OK" to use the default save settings.
-11. Finally, click "Login" to connect to the LabCAS SFTP server.
+1.  In the left panel, click "Environment" and make sure "Preserve remote timestamp' is **not** selected; select any of the other two options if it is.
+2.  In the left panel, click "Authentication" under "SSH".
+3.  Click the <kbd>…</kbd> (ellipsis) button.
+4.  In the lower-right, click the file filter drop-down and select "All Files `(*.*)`".
+5.  Navigate to your saved private key file and select it.
+6.  Click "Open".
+7.  When prompted "Do you want to convert this OpenSSH private key to PuTTY format?" click "OK".
+8.  When prompted to "Save converted private key", click "Save". This saves the private key in a format compatible with WinSCP in the same folder as the private key you received from the JPL Informatics Center, but with a new extension of `.ppk` instead of `.key`.
+9.  Click "OK" on the confirmation dialog indicating the key was converted and saved.
+10.  Click "OK" to close the "Advanced Site Settings".
+11. Click "Save" to save all these settings for future use; click "OK" to use the default save settings.
+12. Finally, click "Login" to connect to the LabCAS SFTP server.
 
 The first time you connect, you may be asked "Continue connecting to an unknown server and add its host key to a cache?"; please click Yes to this.
 
