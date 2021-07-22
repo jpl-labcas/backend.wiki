@@ -120,4 +120,12 @@ Next, click the "Advanced" button so you can tell WinSCP where your private key 
 
 The first time you connect, you may be asked "Continue connecting to an unknown server and add its host key to a cache?"; please click Yes to this.
 
-At this point, your WinSCP window displays folders on the LabCAS server. You can then simply upload your files to the LabCAS server by dragging and dropping them to the appropriate sub-directory. Once you've put all your files onto the LabCAS server, [email the LabCAS team](mailto:ic-data@jpl.nasa.gov) to let them know the new data is available and to coordinate the publishing phase.
+At this point, your WinSCP window displays folders on the LabCAS server. You can then simply upload your files to the LabCAS server by dragging and dropping them to the appropriate sub-directory.
+
+👉 _Note:_ You may see an error message that mentions something like the following:
+
+    Upload of file…was successful but error occurred while setting the permissions and/or timestamp.
+
+If this appears, please just click the <kbd>Skip all</kbd> button and allow WinSCP to continue normally.
+
+Once you've put all your files onto the LabCAS server, [email the LabCAS team](mailto:ic-data@jpl.nasa.gov) to let them know the new data is available and to coordinate the publishing phase.
