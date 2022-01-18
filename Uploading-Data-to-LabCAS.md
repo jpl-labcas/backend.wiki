@@ -32,6 +32,8 @@ To make your key files:
     -   Your institution's name
     -   The name of the project for which you'll be uploading data, such as "EDRN Prostate MRI" or "MCL Pre-Cancerous Lesions"
 
+👉 _Note:_ The private key file needs to be on the machine which has the data you want to upload. If you generated the keys on your laptop computer, for example, but the science data is on another computer, copy the private key from the laptop to the other system. To be extra safe, delete the private key from the original system! 
+
 Once the JPL team processes your email, you'll be sent your SFTP username and you'll be ready to upload data.
 
 👉 _Note:_ Your SFTP username may not be the same as your EDRN, MCL, NCI, or institutional username—or even the username you use to log into your computer.
