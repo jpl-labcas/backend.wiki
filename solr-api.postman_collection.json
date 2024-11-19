@@ -25,7 +25,7 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "{{labcas_solr_url}}/collections/select?q=&fl",
+					"raw": "{{labcas_solr_url}}/collections/select?q=&fl&wt=json&indent=true&rows=10&start=0&sort=id asc",
 					"host": [
 						"{{labcas_solr_url}}"
 					],
@@ -47,32 +47,27 @@
 						{
 							"key": "wt",
 							"value": "json",
-							"description": "Response writer (output format), such as json or xml",
-							"disabled": true
+							"description": "Response writer (output format), such as json or xml"
 						},
 						{
 							"key": "indent",
 							"value": "true",
-							"description": "Whether to indent the output",
-							"disabled": true
+							"description": "Whether to indent the output"
 						},
 						{
 							"key": "rows",
 							"value": "10",
-							"description": "How many rows to return (pagination)",
-							"disabled": true
+							"description": "How many rows to return (pagination)"
 						},
 						{
 							"key": "start",
 							"value": "0",
-							"description": "Starting index of row to return (pagination)",
-							"disabled": true
+							"description": "Starting index of row to return (pagination)"
 						},
 						{
 							"key": "sort",
 							"value": "id asc",
-							"description": "Sort fields",
-							"disabled": true
+							"description": "Sort fields"
 						}
 					]
 				},
