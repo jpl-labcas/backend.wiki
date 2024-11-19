@@ -1,0 +1,240 @@
+{
+	"info": {
+		"_postman_id": "9d8a2902-9c47-4e7f-9a4b-9272a8fd2fe8",
+		"name": "LabCAS Solr API",
+		"description": "This Postman Collection describes the LabCAS Solr API, which exposes the Solr search engine to authorized EDRN users in order to run low-level queries.\n\n**Note**: an EDRN username and password are required to use this API.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "10615558"
+	},
+	"item": [
+		{
+			"name": "Collections",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{labcas_solr_url}}/collections/select?q=&fl",
+					"host": [
+						"{{labcas_solr_url}}"
+					],
+					"path": [
+						"collections",
+						"select"
+					],
+					"query": [
+						{
+							"key": "q",
+							"value": "",
+							"description": "Query"
+						},
+						{
+							"key": "fl",
+							"value": null,
+							"description": "Field list"
+						},
+						{
+							"key": "wt",
+							"value": "json",
+							"description": "Response writer (output format), such as json or xml",
+							"disabled": true
+						},
+						{
+							"key": "indent",
+							"value": "true",
+							"description": "Whether to indent the output",
+							"disabled": true
+						},
+						{
+							"key": "rows",
+							"value": "10",
+							"description": "How many rows to return (pagination)",
+							"disabled": true
+						},
+						{
+							"key": "start",
+							"value": "0",
+							"description": "Starting index of row to return (pagination)",
+							"disabled": true
+						},
+						{
+							"key": "sort",
+							"value": "id asc",
+							"description": "Sort fields",
+							"disabled": true
+						}
+					]
+				},
+				"description": "The \"collections\" Solr core describes the high-level science data collections in LabCAS."
+			},
+			"response": []
+		},
+		{
+			"name": "Datasets",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{labcas_solr_url}}/datasets/select?q=&fl=&wt=json&indent=true&sort=id asc&rows=10&start=0",
+					"host": [
+						"{{labcas_solr_url}}"
+					],
+					"path": [
+						"datasets",
+						"select"
+					],
+					"query": [
+						{
+							"key": "q",
+							"value": "",
+							"description": "Query"
+						},
+						{
+							"key": "fl",
+							"value": "",
+							"description": "Field list"
+						},
+						{
+							"key": "wt",
+							"value": "json",
+							"description": "Response writer (output format), such as json or xml"
+						},
+						{
+							"key": "indent",
+							"value": "true",
+							"description": "Whether to indent the output"
+						},
+						{
+							"key": "sort",
+							"value": "id asc",
+							"description": "Sort fields"
+						},
+						{
+							"key": "rows",
+							"value": "10",
+							"description": "How many rows to return (pagination)"
+						},
+						{
+							"key": "start",
+							"value": "0",
+							"description": "Starting index of row to return (pagination)"
+						}
+					]
+				},
+				"description": "The \"datasets\" Solr core organizes the data in collections into groupings, typically associated with parts of a study (case versus control) or participants, or by other logical separation. Datasets can contain either other datasets (forming a hierarchy) or files in LabCAS."
+			},
+			"response": []
+		},
+		{
+			"name": "Files",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{labcas_solr_url}}/files/select?q=&fl&wt=json&indent=true&sort=id asc&rows=10&start=0",
+					"host": [
+						"{{labcas_solr_url}}"
+					],
+					"path": [
+						"files",
+						"select"
+					],
+					"query": [
+						{
+							"key": "q",
+							"value": "",
+							"description": "Query"
+						},
+						{
+							"key": "fl",
+							"value": null,
+							"description": "Field list"
+						},
+						{
+							"key": "wt",
+							"value": "json",
+							"description": "Response writer (output format), such as json or xml"
+						},
+						{
+							"key": "indent",
+							"value": "true",
+							"description": "Whether to indent the output"
+						},
+						{
+							"key": "sort",
+							"value": "id asc",
+							"description": "Sort fields"
+						},
+						{
+							"key": "rows",
+							"value": "10",
+							"description": "How many rows to return (pagination)"
+						},
+						{
+							"key": "start",
+							"value": "0",
+							"description": "Starting index of row to return (pagination)"
+						}
+					]
+				},
+				"description": "The \"files\" Solr core represents the metadata for individual files of scientific data, such as DICOM files. This core lets you retrieve the metadata for files. Note that download actual files is a separate API, not described here."
+			},
+			"response": []
+		}
+	],
+	"auth": {
+		"type": "basic",
+		"basic": [
+			{
+				"key": "password",
+				"value": "{{vault:edrn_password}}",
+				"type": "string"
+			},
+			{
+				"key": "username",
+				"value": "{{vault:edrn_username}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "labcas_solr_url",
+			"value": "https://edrn-labcas.jpl.nasa.gov/data-access-api",
+			"type": "string"
+		}
+	]
+}
