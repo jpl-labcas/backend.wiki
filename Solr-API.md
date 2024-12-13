@@ -4,7 +4,16 @@ LabCAS uses the [Solr](https://solr.apache.org) search engine in order to store,
 
 The intent of this documentation is _not_ to replace Solr's documentation. You are encouraged to read the [Solr Common Query Parameters documentation](https://solr.apache.org/guide/6_6/common-query-parameters.html) to learn how to construct queries for Solr. Some example queries will be given within this document. Please note LabCAS uses Solr version 6.6.
 
-We'll be using Postman in this document to make queries to the LabCAS Solr API, as it takes care of formulating URLs, quoting parameters, and so forth. Postman can also generate code for Python, C#, Java, etc., as well as for the `curl` command, so it serves as a nice umbrella technology.
+This document uses Postman to make queries to the LabCAS Solr API, as it takes care of formulating URLs, quoting parameters, and so forth. Postman can also generate code for Python, C#, Java, etc., as well as for the `curl` command, so it serves as a nice umbrella technology.
+
+If you prefer to write code instead of using Postman, you can craft queries for LabCAS Solr API. Two example programs are available (in Python) that demonstrate this capability:
+
+- [cibbbcd_events.py](https://github.com/EDRN/labcas-backend/blob/master/api-examples/src/jpl/labcas/examples/cibbbcd_events.py) — this program extracts event IDs from the Solr "datasets" core for the LabCAS collection "Combined Imaging and Blood Biomarkers for Breast Cancer Diagnosis"
+- [events_by_blind.py](https://github.com/EDRN/labcas-backend/blob/master/api-examples/src/jpl/labcas/examples/events_by_blind.py) — this program displays event IDs from the Solr "files" core given a blinded site ID as a parameter
+
+You can read over the source code for these, or install the example programs onto your system for direct execution; see the [README titled "Data Access API: Examples" and the source code](https://github.com/EDRN/labcas-backend/tree/master/api-examples) for more information.
+
+The remainder of this document will show how to use the Solr API directly using Postman.
 
 
 ## Installing Postman and Setting Up Your EDRN Password
